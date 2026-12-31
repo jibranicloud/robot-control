@@ -2,83 +2,88 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080d12">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#080c13">
   <title>Robot Control</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="app">
-  <header class="topbar">
-    <div class="brand"><div class="brand-mark">R</div><div><div class="eyebrow">KEYESTUDIO ROBOT</div><h1>Control Center</h1></div></div>
-    <div class="connection"><span id="statusDot" class="dot"></span><span id="statusText">Not connected</span></div>
-  </header>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        <div><div class="eyebrow">KEYESTUDIO 4WD</div><h1>Robot Control</h1></div>
+      </div>
+      <div class="connection"><span id="statusDot" class="dot"></span><span id="statusText">Not connected</span></div>
+    </header>
 
-  <section class="hero panel">
-    <div><div class="eyebrow">ROBOT STATUS</div><h2 id="modeName">Manual control</h2><p id="modeHint">Connect your robot to start.</p></div>
-    <div class="speed-readout"><strong id="speedValue">150</strong><span>PWM SPEED</span></div>
-  </section>
+    <section class="hero panel">
+      <div><div class="eyebrow">CURRENT STATUS</div><h2 id="modeName">Manual control</h2><p id="modeHint">Connect to your robot to begin.</p></div>
+      <div class="speed-readout"><strong id="speedValue">150</strong><span>MOTOR PWM</span></div>
+    </section>
 
-  <section class="panel">
-    <div class="section-heading"><div><div class="eyebrow">MANUAL CONTROL</div><h2>Drive</h2></div><button id="stopBtn" class="stop-btn">STOP</button></div>
-    <div class="drive-grid">
-      <div></div><button class="drive-btn" data-command="F" aria-label="Forward">▲<small>FORWARD</small></button><div></div>
-      <button class="drive-btn" data-command="L" aria-label="Left">◀<small>LEFT</small></button>
-      <div class="drive-center">DRIVE</div>
-      <button class="drive-btn" data-command="R" aria-label="Right">▶<small>RIGHT</small></button>
-      <div></div><button class="drive-btn" data-command="B" aria-label="Backward">▼<small>BACKWARD</small></button><div></div>
-    </div>
-    <p class="subtle">Hold a direction to move. Release to stop.</p>
-    <div class="joystick-wrap">
-      <div><div class="eyebrow">ALTERNATIVE CONTROL</div><h3>On-screen joystick</h3><p class="subtle">Drag the knob to steer. Release to stop.</p></div>
-      <div class="joystick" id="joystick" aria-label="On-screen joystick"><div class="joystick-ring"></div><div class="stick" id="stick"></div></div>
-    </div>
-  </section>
+    <section class="panel">
+      <div class="section-heading"><div><div class="eyebrow">DRIVING</div><h2>Manual controls</h2></div><button id="stopBtn" class="stop-btn">STOP</button></div>
+      <div class="drive-grid">
+        <div></div><button class="drive-btn" data-command="F" aria-label="Forward">▲<small>FORWARD</small></button><div></div>
+        <button class="drive-btn" data-command="L" aria-label="Left">◀<small>LEFT</small></button>
+        <div class="center-mark">4WD</div>
+        <button class="drive-btn" data-command="R" aria-label="Right">▶<small>RIGHT</small></button>
+        <div></div><button class="drive-btn" data-command="B" aria-label="Backward">▼<small>BACKWARD</small></button><div></div>
+      </div>
+      <p class="subtle">Press and hold a direction. Release to stop.</p>
+      <div class="joystick-wrap">
+        <div><div class="eyebrow">TOUCH JOYSTICK</div><p class="subtle">Drag to steer, release to stop.</p></div>
+        <div class="joystick" id="joystick" aria-label="Virtual joystick"><div class="joy-cross"></div><div class="joy-knob" id="joyKnob"></div></div>
+      </div>
+    </section>
 
-  <section class="panel">
-    <div class="section-heading"><div><div class="eyebrow">THROTTLE</div><h2>Motor speed</h2></div><span class="pill" id="speedLabel">150 / 255</span></div>
-    <div class="speed-controls">
-      <button id="decreaseBtn" class="speed-btn" aria-label="Hold to decelerate">−<span>DECELERATE</span></button>
-      <div class="speed-meter"><div id="speedFill"></div></div>
-      <button id="increaseBtn" class="speed-btn" aria-label="Hold to accelerate">+<span>ACCELERATE</span></button>
-    </div>
-    <p class="subtle">Hold either button to keep adjusting speed. Each step changes the setting by 15.</p>
-  </section>
+    <section class="panel">
+      <div class="section-heading"><div><div class="eyebrow">THROTTLE</div><h2>Motor speed</h2></div><span class="pill" id="speedLabel">150 / 255</span></div>
+      <div class="speed-controls">
+        <button id="decreaseBtn" class="speed-btn" aria-label="Hold to decelerate">−<span>HOLD TO SLOW</span></button>
+        <div class="speed-meter"><div id="speedFill"></div></div>
+        <button id="increaseBtn" class="speed-btn" aria-label="Hold to accelerate">+<span>HOLD TO BOOST</span></button>
+      </div>
+      <p class="subtle">Hold either control to change speed continuously.</p>
+    </section>
 
-  <section class="panel">
-    <div class="section-heading"><div><div class="eyebrow">AUTONOMOUS</div><h2>Robot modes</h2></div><span class="pill">Tap again to turn off</span></div>
-    <div class="mode-grid">
-      <button class="mode-btn" data-mode="line" data-command="X"><span class="mode-icon">⌁</span><span>Line tracking</span><small>Follow a line</small></button>
-      <button class="mode-btn" data-mode="avoid" data-command="Y"><span class="mode-icon">◉</span><span>Obstacle avoidance</span><small>Detect and steer</small></button>
-      <button class="mode-btn" data-mode="follow" data-command="U"><span class="mode-icon">◎</span><span>Ultrasonic following</span><small>Follow an object</small></button>
-      <button class="mode-btn" id="gravityBtn" data-mode="gravity"><span class="mode-icon">↗</span><span>Gravity control</span><small>Steer by tilting phone</small></button>
-      <button class="mode-btn radar-mode" data-mode="radar" data-command="Z"><span class="mode-icon">⌖</span><span>Radar mode</span><small>Servo scan + live distance</small></button>
-    </div>
-    <p class="subtle">Only one mode can be active at a time. Radar mode needs the matching Arduino firmware before its scan can operate.</p>
-  </section>
+    <section class="panel">
+      <div class="section-heading"><div><div class="eyebrow">AUTONOMY</div><h2>Robot modes</h2></div><span class="pill">Tap again to turn off</span></div>
+      <div class="mode-grid">
+        <button class="mode-btn" data-command="X"><span class="mode-icon">⌁</span><span>Line tracking</span><small>Follow the line</small></button>
+        <button class="mode-btn" data-command="Y"><span class="mode-icon">◉</span><span>Obstacle avoidance</span><small>Detect and steer</small></button>
+        <button class="mode-btn" data-command="U"><span class="mode-icon">◎</span><span>Ultrasonic follow</span><small>Maintain distance</small></button>
+        <button class="mode-btn" data-command="Z"><span class="mode-icon">◌</span><span>3D radar</span><small>Map nearby objects</small></button>
+        <button class="mode-btn" data-command="T"><span class="mode-icon">⌖</span><span>Object tracking</span><small>Point sensor at target</small></button>
+        <button class="mode-btn" id="gravityBtn"><span class="mode-icon">↗</span><span>Gravity control</span><small>Tilt your phone</small></button>
+      </div>
+      <p class="subtle">Only one robot mode can run at a time. Radar and object tracking keep the motors stopped.</p>
+    </section>
 
-  <section class="panel radar-panel">
-    <div class="section-heading"><div><div class="eyebrow">LIVE SENSOR VIEW</div><h2>Obstacle radar</h2></div><span class="pill" id="radarState">WAITING FOR DATA</span></div>
-    <div class="radar-frame">
-      <canvas id="radarCanvas" width="640" height="360" aria-label="Obstacle radar visualization"></canvas>
-      <div class="radar-overlay"><span id="radarAngle">ANGLE —</span><span id="radarDistance">DISTANCE —</span></div>
-    </div>
-    <p class="subtle">The display expects Arduino messages in the format <code>D,angle,distance</code>. It will remain in standby until the robot sends readings.</p>
-  </section>
+    <section class="panel radar-panel">
+      <div class="section-heading"><div><div class="eyebrow">LIVE SENSOR VIEW</div><h2>3D obstacle radar</h2></div><span class="pill" id="radarState">Waiting for data</span></div>
+      <canvas id="radarCanvas" aria-label="3D-style radar map of detected objects"></canvas>
+      <div class="radar-stats">
+        <div><span>ANGLE</span><strong id="radarAngle">—</strong></div>
+        <div><span>DISTANCE</span><strong id="radarDistance">—</strong></div>
+        <div><span>DETECTIONS</span><strong id="radarCount">0</strong></div>
+      </div>
+      <div class="radar-actions"><button id="clearRadarBtn" class="secondary-btn">Clear map</button><span class="subtle">Map updates when Arduino sends sensor readings.</span></div>
+    </section>
 
-  <section class="panel connection-panel">
-    <div class="section-heading"><div><div class="eyebrow">LINK</div><h2>Connection</h2></div></div>
-    <div class="connect-actions">
-      <button id="bleBtn" class="primary-btn">Connect Bluetooth LE</button>
-      <button id="serialBtn" class="secondary-btn">Connect USB (Chrome)</button>
-      <button id="disconnectBtn" class="secondary-btn" disabled>Disconnect</button>
-    </div>
-    <p class="subtle" id="connectionHelp">Connect to your HM-10 Bluetooth module. USB serial is available in desktop Chrome or Edge.</p>
-    <div class="log" id="lastCommand">Last command: —</div>
-    <div class="log" id="lastTelemetry">Last robot data: —</div>
-  </section>
-  <footer>ROBOT CONTROL · LIVE CONTROL DASHBOARD</footer>
-</main>
-<script src="script.js"></script>
+    <section class="panel">
+      <div class="section-heading"><div><div class="eyebrow">CONNECTION</div><h2>Robot link</h2></div></div>
+      <div class="connect-actions">
+        <button id="bleBtn" class="primary-btn">Connect Bluetooth LE</button>
+        <button id="serialBtn" class="secondary-btn">Connect USB</button>
+        <button id="disconnectBtn" class="secondary-btn" disabled>Disconnect</button>
+      </div>
+      <p class="subtle" id="connectionHelp">Open this page in Bluefy on iPhone. HM-10 BLE uses service FFE0 and characteristic FFE1.</p>
+      <div class="log" id="lastCommand">Last command: —</div>
+    </section>
+    <footer>ROBOT CONTROL · HM-10 BLE DASHBOARD</footer>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
